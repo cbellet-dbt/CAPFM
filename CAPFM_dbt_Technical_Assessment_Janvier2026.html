@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évaluation Technique dbt - Crédit Agricole Personal Finance & Mobility</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #fd6603 0%, #7b2de4 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(253, 102, 3, 0.15);
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        header .subtitle {
+            font-size: 1.4em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        header .meta {
+            font-size: 0.95em;
+            opacity: 0.85;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .customer-logo {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: white;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            padding: 18px 20px;
+            color: #fd6603;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-icon {
+            font-size: 1.2em;
+            display: inline-block;
+        }
+
+        nav a:hover, nav a.active {
+            background: #fff3e0;
+            border-bottom-color: #fd6603;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            padding: 40px;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin: 40px 0 30px 0;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #fd6603;
+        }
+
+        .subsection-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin: 30px 0 20px 0;
+            padding-left: 15px;
+            border-left: 4px solid #fd6603;
+        }
+
+        /* CARDS */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            border-color: #fd6603;
+        }
+
+        .card h3 {
+            color: #fd6603;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .card p {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* ISSUE BOXES */
+        .issue-box {
+            background: #fff3e0;
+            border-left: 4px solid #fd6603;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+            color: #333;
+        }
+
+        .issue-box.critical {
+            background: #fce4ec;
+            border-left-color: #d32f2f;
+            color: #c62828;
+        }
+
+        .issue-box.success {
+            background: #e8f5e9;
+            border-left-color: #2e7d32;
+            color: #2e7d32;
+        }
+
+        .issue-box.info {
+            background: #e3f2fd;
+            border-left-color: #1565c0;
+            color: #1565c0;
+        }
+
+        /* COMPARISON */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .before, .after {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .before h4 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .after h4 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .metric {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-icon {
+            font-size: 1.5em;
+        }
+
+        /* TABLES */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .comparison-table thead {
+            background: linear-gradient(135deg, #fd6603 0%, #7b2de4 100%);
+            color: white;
+        }
+
+        .comparison-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* HIGHLIGHT BOXES */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(253, 102, 3, 0.05) 0%, rgba(123, 45, 228, 0.05) 100%);
+            border-left: 4px solid #fd6603;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .highlight-box h4 {
+            color: #fd6603;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        /* ROI METRICS */
+        .roi-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .roi-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid #fd6603;
+        }
+
+        .roi-card .value {
+            font-size: 2.2em;
+            color: #fd6603;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .roi-card .label {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 30px;
+            width: 2px;
+            height: 100%;
+            background: #fd6603;
+        }
+
+        .timeline-item:last-child:before {
+            display: none;
+        }
+
+        .timeline-dot {
+            width: 32px;
+            height: 32px;
+            background: #fd6603;
+            border-radius: 50%;
+            margin-right: 30px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .timeline-content h4 {
+            color: #fd6603;
+            margin-bottom: 8px;
+        }
+
+        /* CASE STUDY BOX */
+        .case-study {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            border-left: 4px solid #061ee7;
+        }
+
+        .case-study h4 {
+            color: #061ee7;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .case-study .metric-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .metric-item {
+            color: #666;
+        }
+
+        .metric-item .value {
+            color: #fd6603;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #fd6603 0%, #7b2de4 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 10px 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(253, 102, 3, 0.3);
+        }
+
+        /* LISTS */
+        ul {
+            margin-left: 20px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        /* STAKEHOLDER CARDS */
+        .stakeholder-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #7b2de4;
+        }
+
+        .stakeholder-card h4 {
+            color: #7b2de4;
+            margin-bottom: 10px;
+        }
+
+        /* ARCHITECTURE DIAGRAM */
+        .architecture-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin: 30px 0;
+        }
+
+        .stack-layer {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .stack-layer.current {
+            background: #fce4ec;
+            border: 2px solid #d32f2f;
+            color: #c62828;
+        }
+
+        .stack-layer.target {
+            background: #e8f5e9;
+            border: 2px solid #2e7d32;
+            color: #2e7d32;
+        }
+
+        .stack-layer.neutral {
+            background: #e3f2fd;
+            border: 2px solid #1565c0;
+            color: #1565c0;
+        }
+
+        /* PRICING TABLE */
+        .pricing-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid #fd6603;
+        }
+
+        .pricing-card .price {
+            font-size: 2.5em;
+            color: #fd6603;
+            font-weight: 700;
+        }
+
+        .pricing-card .period {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            header .subtitle { font-size: 1em; }
+            .section-title { font-size: 1.8em; }
+            nav a { padding: 12px 12px; font-size: 0.8em; }
+            main { padding: 20px; }
+            .comparison-container { grid-template-columns: 1fr; }
+        }
+
+        /* NEXT STEPS BOX */
+        .next-steps {
+            background: linear-gradient(135deg, #fd6603 0%, #7b2de4 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .next-steps h3 {
+            margin-bottom: 20px;
+        }
+
+        .next-steps ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .next-steps li {
+            color: white;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .next-steps li:last-child {
+            border-bottom: none;
+        }
+
+        /* STATUS BADGES */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .status-validated {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status-in-progress {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Évaluation Technique dbt</h1>
+        <div class="subtitle">
+            <span class="customer-logo">🏦 Crédit Agricole Personal Finance & Mobility (CAPFM)</span>
+        </div>
+        <div class="meta">
+            <span>📊 Programme STAR - Data Platform</span>
+            <span>🔧 dbt Labs</span>
+            <span>📅 Janvier 2026</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a class="nav-link active" onclick="showSection(event, 'executive')"><span class="nav-icon">📋</span> Synthèse</a></li>
+            <li><a class="nav-link" onclick="showSection(event, 'context')"><span class="nav-icon">📍</span> Contexte</a></li>
+            <li><a class="nav-link" onclick="showSection(event, 'actual')"><span class="nav-icon">⚠️</span> État Actuel</a></li>
+            <li><a class="nav-link" onclick="showSection(event, 'comparison')"><span class="nav-icon">⚖️</span> Core vs Platform</a></li>
+            <li><a class="nav-link" onclick="showSection(event, 'future')"><span class="nav-icon">🚀</span> Architecture Cible</a></li>
+            <li><a class="nav-link" onclick="showSection(event, 'solution')"><span class="nav-icon">🔧</span> Solution dbt</a></li>
+            <li><a class="nav-link" onclick="showSection(event, 'roi')"><span class="nav-icon">💰</span> ROI & Coûts</a></li>
+            <li><a class="nav-link" onclick="showSection(event, 'cases')"><span class="nav-icon">📚</span> Références</a></li>
+            <li><a class="nav-link" onclick="showSection(event, 'roadmap')"><span class="nav-icon">🗺️</span> Prochaines Étapes</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- SECTION 1: EXECUTIVE SUMMARY -->
+        <section id="executive" class="active">
+            <h2 class="section-title">📋 Synthèse Exécutive</h2>
+
+            <div class="highlight-box">
+                <h4>Contexte de l'Échange</h4>
+                <p>Suite à notre réunion de découverte avec les équipes CAPFM, cette évaluation présente la stratégie de migration de Talend vers dbt dans le cadre du programme STAR et de la nouvelle Data Platform basée sur Snowflake.</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>💡 Opportunité Identifiée</h3>
+                    <p><strong>Migration Talend obligatoire</strong> sous 2 ans pour raisons financières (renouvellement +30% refusé par le groupe).</p>
+                    <p style="margin-top: 10px;"><strong>77 jobs Talend</strong> à migrer vers dbt pour la transformation ELT.</p>
+                    <p style="margin-top: 10px;">Besoin de <strong>self-service</strong> et <strong>low-code/no-code</strong> pour les analystes métiers.</p>
+                </div>
+                <div class="card">
+                    <h3>🎯 Recommandation</h3>
+                    <p><strong>Adopter dbt Fusion</strong> (nouvelle technologie) plutôt que dbt Core pour bénéficier des dernières optimisations.</p>
+                    <p style="margin-top: 10px;">Capitaliser sur la <strong>validation sécurité Agos</strong> (juillet 2025) pour accélérer le processus.</p>
+                    <p style="margin-top: 10px;">Explorer <strong>dbt Platform</strong> pour Canvas (low-code), orchestration et FinOps.</p>
+                </div>
+                <div class="card">
+                    <h3>💰 Avantage Contractuel</h3>
+                    <p><strong>175 $/mois/utilisateur</strong> via le contrat groupe Agos déjà négocié.</p>
+                    <p style="margin-top: 10px;">Possibilité d'utiliser la <strong>Marketplace Snowflake</strong> (crédits Snowflake).</p>
+                    <p style="margin-top: 10px;">Économies potentielles de <strong>64% sur le compute Snowflake</strong> avec l'orchestration intelligente.</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Parties Prenantes Identifiées</h3>
+            <div class="card-grid">
+                <div class="stakeholder-card">
+                    <h4>Benoît Janicot</h4>
+                    <p><strong>Responsable IT Group</strong> - CAPFM</p>
+                    <p style="margin-top: 8px; color: #666;">Sponsor du projet, décision stratégique sur les outils</p>
+                </div>
+                <div class="stakeholder-card">
+                    <h4>Kamel Zemmoury</h4>
+                    <p><strong>Lead Architecte</strong> - Data Platform</p>
+                    <p style="margin-top: 8px; color: #666;">Expertise technique, choix d'architecture, connaissance dbt Core</p>
+                </div>
+                <div class="stakeholder-card">
+                    <h4>Lamia Barraud</h4>
+                    <p><strong>Directrice Programme</strong> - Data & IA</p>
+                    <p style="margin-top: 8px; color: #666;">Stream Data/IA, CRM, synergie groupe et filiales internationales</p>
+                </div>
+            </div>
+
+            <div class="issue-box success">
+                <strong>✅ Points Positifs</strong><br><br>
+                • Direction architecturale groupe déjà alignée sur dbt<br>
+                • Agos a validé dbt Cloud (questionnaire sécurité approuvé juillet 2025)<br>
+                • Équipe restreinte (15 personnes) mais efficace - déploiement Snowflake réussi en moins d'un an<br>
+                • Besoin clair : sortie Talend + self-service métiers + transformation<br>
+                • Sofinco France déjà utilisateur de dbt avec retours positifs
+            </div>
+        </section>
+
+        <!-- SECTION 2: CONTEXT -->
+        <section id="context">
+            <h2 class="section-title">📍 Contexte Client</h2>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🏢 Organisation</h3>
+                    <p><strong>Entité :</strong> CAPFM</p>
+                    <p><strong>Programme :</strong> STAR (synergie groupe)</p>
+                    <p><strong>Périmètre :</strong> 5-6 entités dont CAB (16 pays)</p>
+                    <p><strong>Équipe IT Group :</strong> ~15 personnes</p>
+                    <p><strong>Rôle :</strong> Fonctionnel (pas hiérarchique sur entités)</p>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Stack Data Actuelle</h3>
+                    <p><strong>Data Warehouse :</strong> Snowflake (stratégie unique groupe)</p>
+                    <p><strong>ETL/ELT :</strong> Talend (à remplacer sous 2 ans)</p>
+                    <p><strong>Orchestration :</strong> Airflow</p>
+                    <p><strong>Catalogue :</strong> Collibra</p>
+                    <p><strong>Versioning :</strong> Git</p>
+                    <p><strong>Ingestion :</strong> Scripts Java + Snowpipe/Copy Into</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Objectifs Business</h3>
+                    <p><strong>Priorité #1 :</strong> Sortie de Talend (contrainte financière)</p>
+                    <p><strong>Priorité #2 :</strong> Self-service data pour les métiers</p>
+                    <p><strong>Priorité #3 :</strong> Low-code/No-code pour data prep</p>
+                    <p><strong>Timeline :</strong> 2 ans maximum</p>
+                    <p><strong>Volume :</strong> 77 jobs Talend à migrer</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Programme STAR - Briques Communes</h3>
+            <div class="architecture-box">
+                <p style="margin-bottom: 20px;">Le programme STAR définit une architecture commune pour toutes les entités CAPFM, avec liberté sur certains choix d'implémentation :</p>
+                
+                <div class="stack-layer neutral">
+                    <span style="margin-right: 15px;">📦</span>
+                    <strong>Data Warehouse :</strong>&nbsp;Snowflake (choix groupe entériné)
+                </div>
+                <div class="stack-layer neutral">
+                    <span style="margin-right: 15px;">🔄</span>
+                    <strong>Transformation :</strong>&nbsp;dbt (direction architecturale validée)
+                </div>
+                <div class="stack-layer current">
+                    <span style="margin-right: 15px;">⚠️</span>
+                    <strong>Variante :</strong>&nbsp;Agos → dbt Cloud | France Corporate → dbt Core (à réévaluer vers Fusion)
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Usages Data Identifiés</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🔄 Data Transformation</h3>
+                    <p>Transformation ELT après ingestion dans Snowflake</p>
+                    <p style="margin-top: 8px;"><strong>Complexité :</strong> Moyenne à modérée</p>
+                    <p><strong>Volume :</strong> 77 jobs existants</p>
+                </div>
+                <div class="card">
+                    <h3>👥 Self-Service Data</h3>
+                    <p>Data Lab + offre self-service BI pour les métiers</p>
+                    <p style="margin-top: 8px;"><strong>Profil utilisateurs :</strong> Analystes avec compétences SQL</p>
+                    <p><strong>Besoin :</strong> Low-code/No-code (Canvas)</p>
+                </div>
+                <div class="card">
+                    <h3>📊 Data Sharing</h3>
+                    <p>Partage de données entre entités du groupe</p>
+                    <p style="margin-top: 8px;"><strong>Périmètre :</strong> CAPFM + Crédit Agricole groupe</p>
+                    <p><strong>Outil :</strong> Snowflake Data Sharing</p>
+                </div>
+            </div>
+
+            <div class="issue-box info">
+                <strong>ℹ️ Point d'Attention</strong><br><br>
+                Chaque entité est autonome sur son Data Warehouse Snowflake. Pas d'unification des modèles de données prévue au niveau groupe - focus sur l'outillage commun et le data sharing.
+            </div>
+        </section>
+
+        <!-- SECTION 3: ACTUAL STATE -->
+        <section id="actual">
+            <h2 class="section-title">⚠️ État Actuel & Points de Friction</h2>
+
+            <h3 class="subsection-title">1️⃣ Contrainte Talend</h3>
+            <div class="issue-box critical">
+                <strong>Problème :</strong> Renouvellement Talend avec augmentation tarifaire significative (+30% ou plus)<br>
+                <strong>Décision Groupe :</strong> Refus de renouvellement - sortie obligatoire sous 2 ans<br>
+                <strong>Impact :</strong> 77 jobs à migrer + processus de transformation à repenser
+            </div>
+
+            <h3 class="subsection-title">2️⃣ Choix Technologique Initial</h3>
+            <div class="issue-box">
+                <strong>Situation :</strong> CAPFM avait choisi dbt Core (open source)<br>
+                <strong>Nouveau Contexte :</strong> dbt Core pourrait être déprécié au profit de dbt Fusion<br>
+                <strong>Recommandation :</strong> Passer directement sur dbt Fusion avant d'avoir trop de code en production
+            </div>
+
+            <h3 class="subsection-title">3️⃣ Besoins Non Couverts par dbt Core</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🎨 Canvas (Low-Code)</h3>
+                    <p><strong>Besoin :</strong> Interface visuelle pour les analystes métiers</p>
+                    <p><strong>dbt Core :</strong> Non disponible</p>
+                    <p><strong>dbt Platform :</strong> ✅ Inclus</p>
+                </div>
+                <div class="card">
+                    <h3>⚙️ Orchestration Intelligente</h3>
+                    <p><strong>Besoin :</strong> Optimisation compute Snowflake</p>
+                    <p><strong>dbt Core :</strong> Airflow requis</p>
+                    <p><strong>dbt Platform :</strong> ✅ State aware orchestration (-64% compute)</p>
+                </div>
+                <div class="card">
+                    <h3>👁️ Observabilité</h3>
+                    <p><strong>Besoin :</strong> Monitoring et alertes centralisés</p>
+                    <p><strong>dbt Core :</strong> À construire</p>
+                    <p><strong>dbt Platform :</strong> ✅ Natif</p>
+                </div>
+                <div class="card">
+                    <h3>💰 FinOps</h3>
+                    <p><strong>Besoin :</strong> Optimisation des coûts Snowflake</p>
+                    <p><strong>dbt Core :</strong> Non disponible</p>
+                    <p><strong>dbt Platform :</strong> ✅ Intégré avec Fusion</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Architecture Actuelle vs Cible</h3>
+            <div class="comparison-container">
+                <div class="before">
+                    <h4>❌ Situation Actuelle</h4>
+                    <div class="metric">
+                        <span class="metric-icon">📥</span>
+                        <span><strong>Ingestion :</strong> Scripts Java + Snowpipe</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">🔄</span>
+                        <span><strong>Transformation :</strong> Talend (77 jobs)</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">⚙️</span>
+                        <span><strong>Orchestration :</strong> Airflow</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">📚</span>
+                        <span><strong>Catalogue :</strong> Collibra</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">👥</span>
+                        <span><strong>Self-service :</strong> Data Lab (limité)</span>
+                    </div>
+                </div>
+
+                <div class="after">
+                    <h4>✅ Architecture Cible Recommandée</h4>
+                    <div class="metric">
+                        <span class="metric-icon">📥</span>
+                        <span><strong>Ingestion :</strong> Scripts Java + Snowpipe (inchangé)</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">🔄</span>
+                        <span><strong>Transformation :</strong> dbt Fusion/Platform</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">⚙️</span>
+                        <span><strong>Orchestration :</strong> dbt Platform + Airflow (hybrid)</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">📚</span>
+                        <span><strong>Catalogue :</strong> Collibra + dbt Docs</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">👥</span>
+                        <span><strong>Self-service :</strong> Canvas (low-code)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CORE VS PLATFORM COMPARISON -->
+        <section id="comparison">
+            <h2 class="section-title">⚖️ dbt Core vs dbt Fusion vs dbt Platform</h2>
+
+            <div class="highlight-box">
+                <h4>Clarification de l'Offre dbt</h4>
+                <p><strong>dbt Core :</strong> Moteur historique (Python) - potentielle dépréciation<br>
+                <strong>dbt Fusion :</strong> Nouveau moteur (Rust) - remplace Core, gratuit via extension VS Code<br>
+                <strong>dbt Platform :</strong> Version managée incluant Fusion + Canvas + orchestration + observabilité</p>
+            </div>
+
+            <h3 class="subsection-title">Comparatif Détaillé</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Fonctionnalité</th>
+                        <th>dbt Core</th>
+                        <th>dbt Fusion (gratuit)</th>
+                        <th>dbt Platform</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Moteur de transformation</strong></td>
+                        <td>Python (legacy)</td>
+                        <td>Rust (performant)</td>
+                        <td>Rust (Fusion inclus)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compilation sémantique</strong></td>
+                        <td>❌ Non</td>
+                        <td>✅ Oui</td>
+                        <td>✅ Oui</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Détection erreurs avant prod</strong></td>
+                        <td>❌ Limité</td>
+                        <td>✅ Compilateur intégré</td>
+                        <td>✅ Compilateur intégré</td>
+                    </tr>
+                    <tr>
+                        <td><strong>IDE / Développement</strong></td>
+                        <td>VS Code (manuel)</td>
+                        <td>VS Code Extension</td>
+                        <td>IDE Cloud + VS Code</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Canvas (Low-code)</strong></td>
+                        <td>❌ Non</td>
+                        <td>❌ Non</td>
+                        <td>✅ Oui</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Orchestration</strong></td>
+                        <td>Externe (Airflow)</td>
+                        <td>Externe (Airflow)</td>
+                        <td>✅ Natif + State aware</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Observabilité</strong></td>
+                        <td>À construire</td>
+                        <td>À construire</td>
+                        <td>✅ Native</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FinOps / Optimisation coûts</strong></td>
+                        <td>❌ Non</td>
+                        <td>❌ Non</td>
+                        <td>✅ -64% compute</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Semantic Layer</strong></td>
+                        <td>Open source</td>
+                        <td>Open source</td>
+                        <td>✅ Managé</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CI/CD Slim</strong></td>
+                        <td>Manuel</td>
+                        <td>Manuel</td>
+                        <td>✅ Natif</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Support</strong></td>
+                        <td>Communauté</td>
+                        <td>Communauté + payant</td>
+                        <td>✅ Enterprise</td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td><strong>Coût</strong></td>
+                        <td>Gratuit + infra</td>
+                        <td>Gratuit</td>
+                        <td>135$/mois/user (contrat Agos)</td>
+                    </tr>
+                    <tr style="background: #fce4ec;">
+                        <td><strong>Pérennité</strong></td>
+                        <td>⚠️ Dépréciation probable</td>
+                        <td>✅ Technologie d'avenir</td>
+                        <td>✅ Technologie d'avenir</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="subsection-title">Recommandation pour CAPFM</h3>
+            <div class="card-grid">
+                <div class="card" style="border: 3px solid #fd6603;">
+                    <h3>✅ Option Recommandée : dbt Platform</h3>
+                    <p><strong>Pourquoi :</strong></p>
+                    <ul style="margin-top: 10px;">
+                        <li>Canvas répond au besoin self-service/low-code</li>
+                        <li>Orchestration intelligente = économies Snowflake</li>
+                        <li>Validation sécurité Agos réutilisable</li>
+                        <li>Contrat groupe déjà négocié (135$/user)</li>
+                        <li>Pas de maintenance d'infrastructure</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🔄 Alternative : dbt Fusion (gratuit)</h3>
+                    <p><strong>Quand :</strong></p>
+                    <ul style="margin-top: 10px;">
+                        <li>Budget très contraint</li>
+                        <li>Pas de besoin Canvas immédiat</li>
+                        <li>Équipe technique autonome</li>
+                        <li>Airflow déjà maîtrisé</li>
+                    </ul>
+                    <p style="margin-top: 10px; color: #666;"><em>Peut évoluer vers Platform ultérieurement</em></p>
+                </div>
+            </div>
+
+            <div class="issue-box info">
+                <strong>ℹ️ Pas de Vendor Lock-in avec dbt Platform</strong><br><br>
+                • Code stocké sur votre Git (pas chez dbt)<br>
+                • Données dans votre Snowflake (pas chez dbt)<br>
+                • Seules les métadonnées sont sur dbt Platform<br>
+                • Migration possible vers Fusion gratuit si besoin
+            </div>
+        </section>
+
+        <!-- SECTION 5: FUTURE STATE -->
+        <section id="future">
+            <h2 class="section-title">🚀 Architecture Cible avec dbt Platform</h2>
+
+            <h3 class="subsection-title">Vue d'Ensemble</h3>
+            <div class="card-grid">
+                <div class="card" style="border-left: 4px solid #1565c0;">
+                    <h3>1️⃣ Sources & Ingestion</h3>
+                    <p>Scripts Java containerisés existants conservés</p>
+                    <p style="margin-top: 8px;"><strong>Load :</strong> Snowpipe (streaming) + Copy Into (batch)</p>
+                    <p><strong>Destination :</strong> Raw Layer Snowflake</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #fd6603;">
+                    <h3>2️⃣ Transformation dbt</h3>
+                    <p>SQL modulaire avec tests et documentation intégrés</p>
+                    <p style="margin-top: 8px;"><strong>Couches :</strong> Staging → Intermediate → Marts</p>
+                    <p><strong>Moteur :</strong> dbt Fusion (Rust)</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #7b2de4;">
+                    <h3>3️⃣ Self-Service (Canvas)</h3>
+                    <p>Interface low-code pour analystes métiers</p>
+                    <p style="margin-top: 8px;"><strong>Profil :</strong> Utilisateurs SQL</p>
+                    <p><strong>Usage :</strong> Data prep, exploration, prototypage</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #2e7d32;">
+                    <h3>4️⃣ Orchestration Hybride</h3>
+                    <p>dbt Platform pour jobs dbt (state aware)</p>
+                    <p style="margin-top: 8px;"><strong>Airflow :</strong> Pipelines mixtes (dbt + autres)</p>
+                    <p><strong>Intégration :</strong> API dbt depuis Airflow</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #ff9800;">
+                    <h3>5️⃣ Gouvernance</h3>
+                    <p>Tests automatiques + Data contracts</p>
+                    <p style="margin-top: 8px;"><strong>Catalogue :</strong> Collibra enrichi par dbt Docs</p>
+                    <p><strong>Lineage :</strong> Automatique dans dbt</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #d32f2f;">
+                    <h3>6️⃣ FinOps</h3>
+                    <p>Orchestration intelligente (state aware)</p>
+                    <p style="margin-top: 8px;"><strong>Gain estimé :</strong> -64% compute Snowflake</p>
+                    <p><strong>Mécanisme :</strong> Skip des modèles non modifiés</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Intégration avec l'Écosystème Existant</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Composant</th>
+                        <th>Outil Actuel</th>
+                        <th>Évolution</th>
+                        <th>Type d'Intégration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Data Warehouse</strong></td>
+                        <td>Snowflake</td>
+                        <td>Conservé</td>
+                        <td>Connexion native dbt</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Orchestration</strong></td>
+                        <td>Airflow</td>
+                        <td>Hybride (Airflow + dbt Jobs)</td>
+                        <td>API dbt Cloud</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Catalogue</strong></td>
+                        <td>Collibra</td>
+                        <td>Enrichi par dbt</td>
+                        <td>Export métadonnées dbt</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Versioning</strong></td>
+                        <td>Git</td>
+                        <td>Conservé</td>
+                        <td>Intégration native dbt</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ETL Legacy</strong></td>
+                        <td>Talend</td>
+                        <td>Migration vers dbt</td>
+                        <td>Partenaires spécialisés</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="issue-box success">
+                <strong>✅ Points d'Intégration Validés</strong><br><br>
+                • <strong>Snowflake :</strong> Connecteur natif dbt, utilisation du compute Snowflake<br>
+                • <strong>Airflow :</strong> API REST pour déclencher/monitorer jobs dbt depuis DAGs existants<br>
+                • <strong>Git :</strong> Workflow PR/code review natif dans dbt Platform<br>
+                • <strong>Collibra :</strong> Export des métadonnées dbt (descriptions, lineage) vers Collibra
+            </div>
+        </section>
+
+        <!-- SECTION 6: SOLUTION DETAILS -->
+        <section id="solution">
+            <h2 class="section-title">🔧 Focus sur les Fonctionnalités Clés</h2>
+
+            <h3 class="subsection-title">Canvas : Le Low-Code pour vos Analystes</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🎨 Interface Visuelle</h3>
+                    <p>Développement de transformations sans écrire de SQL</p>
+                    <ul style="margin-top: 12px;">
+                        <li>Drag & drop de sources et transformations</li>
+                        <li>Preview instantané des résultats</li>
+                        <li>Génération automatique du SQL</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🔗 Gouvernance Intégrée</h3>
+                    <p>Contrairement aux outils shadow IT</p>
+                    <ul style="margin-top: 12px;">
+                        <li>Respect des règles de qualité dbt</li>
+                        <li>Intégration au catalogue</li>
+                        <li>Traçabilité complète (Git)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>👥 Profils Cibles</h3>
+                    <p>Analystes métiers avec compétences SQL basiques</p>
+                    <ul style="margin-top: 12px;">
+                        <li>Data prep self-service</li>
+                        <li>Exploration de données</li>
+                        <li>Prototypage rapide</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>💡 Positionnement vs Dataiku</h4>
+                <p>Canvas se concentre sur la <strong>data prep / transformation</strong> avec gouvernance intégrée.<br>
+                Dataiku reste pertinent pour les cas d'usage <strong>ML / IA avancée</strong>.<br><br>
+                <strong>Constat marché :</strong> 80% des licences Dataiku utilisées uniquement pour de la data prep → surcoût significatif.</p>
+            </div>
+
+            <h3 class="subsection-title">Orchestration State aware : L'Innovation FinOps</h3>
+            <div class="comparison-container">
+                <div class="before">
+                    <h4>❌ Orchestration Classique (Airflow)</h4>
+                    <div class="metric">
+                        <span class="metric-icon">🔄</span>
+                        <span>Relance tous les modèles à chaque run</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">💸</span>
+                        <span>Compute Snowflake utilisé même si données inchangées</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">⏱️</span>
+                        <span>Temps d'exécution non optimisé</span>
+                    </div>
+                </div>
+                <div class="after">
+                    <h4>✅ Orchestration State aware (dbt Platform)</h4>
+                    <div class="metric">
+                        <span class="metric-icon">🧠</span>
+                        <span>Connaissance de l'état de la prod</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">⚡</span>
+                        <span>Skip des modèles si code ET données inchangés</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon">💰</span>
+                        <span><strong>-64% de compute</strong> (résultat interne dbt Labs)</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Migration Talend → dbt : Approche Partenaires</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🏢 Partenaires Recommandés</h3>
+                    <ul style="margin-top: 12px;">
+                        <li><strong>Infinite Lambda</strong> - Spécialiste migrations ETL</li>
+                        <li><strong>ActinVision</strong> - Expertise Talend → dbt</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #666;"><em>Pas de commission dbt Labs - recommandation basée sur track record</em></p>
+                </div>
+                <div class="card">
+                    <h3>📊 Référence Comparable</h3>
+                    <p><strong>Client :</strong> Migration Informatica → dbt</p>
+                    <p><strong>Volume :</strong> 400 flux</p>
+                    <p><strong>Durée :</strong> 3 mois</p>
+                    <p style="margin-top: 10px;"><strong>Estimation CAPFM (77 jobs) :</strong> ~4-6 semaines</p>
+                </div>
+            </div>
+
+            <div class="issue-box info">
+                <strong>ℹ️ Process de Validation Sécurité</strong><br><br>
+                Agos a complété le questionnaire sécurité dbt en <strong>juillet 2025</strong> avec approbation.<br>
+                CAPFM peut capitaliser sur cette validation pour accélérer le processus.<br>
+                Contact à solliciter : équipes sécurité Agos pour partage du dossier.
+            </div>
+        </section>
+
+        <!-- SECTION 7: ROI & COSTS -->
+        <section id="roi">
+            <h2 class="section-title">💰 ROI & Modèle de Coûts</h2>
+
+            <h3 class="subsection-title">Tarification dbt Platform</h3>
+            <div class="roi-metrics">
+                <div class="roi-card">
+                    <div class="label">Licence Developer</div>
+                    <div class="value">135$</div>
+                    <div class="period">par mois / par utilisateur</div>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Contrat groupe Agos applicable à toutes les filiales CAPFM</p>
+                </div>
+                <div class="roi-card">
+                    <div class="label">Read-Only</div>
+                    <div class="value">Gratuit</div>
+                    <div class="period">consultation documentation/lineage</div>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Accès en lecture aux catalogues et documentations</p>
+                </div>
+                <div class="roi-card">
+                    <div class="label">Alternative Marketplace</div>
+                    <div class="value">Crédits</div>
+                    <div class="period">Snowflake Marketplace</div>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Utilisation des crédits Snowflake pour dbt</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Sources d'Économies Identifiées</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Poste</th>
+                        <th>Situation Actuelle</th>
+                        <th>Avec dbt Platform</th>
+                        <th>Économie Estimée</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Licences Talend</strong></td>
+                        <td>Coût actuel + 30%+ au renouvellement</td>
+                        <td>0€ (sortie obligatoire)</td>
+                        <td>100% des licences Talend</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compute Snowflake</strong></td>
+                        <td>100% (orchestration stateless)</td>
+                        <td>36% (orchestration state aware)</td>
+                        <td><strong>-64% compute</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Maintenance Airflow</strong></td>
+                        <td>Gestion complète pipelines</td>
+                        <td>Pipelines hybrides simplifiés</td>
+                        <td>Réduction effort ops</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Shadow IT (Dataiku data prep)</strong></td>
+                        <td>Licences potentiellement sous-utilisées</td>
+                        <td>Canvas pour data prep</td>
+                        <td>Rationalisation licences</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="subsection-title">Simulation de Coût Annuel</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>📊 Hypothèse : 10 Développeurs</h3>
+                    <p><strong>Licences :</strong> 10 × 135$ × 12 = <strong>21 000 $/an</strong></p>
+                    <p style="margin-top: 10px;"><strong>En EUR :</strong> ~19 500 €/an</p>
+                    <p style="margin-top: 10px; color: #666;"><em>+ utilisateurs read-only gratuits</em></p>
+                </div>
+                <div class="card">
+                    <h3>📊 Hypothèse : 20 Développeurs</h3>
+                    <p><strong>Licences :</strong> 20 × 135$ × 12 = <strong>42 000 $/an</strong></p>
+                    <p style="margin-top: 10px;"><strong>En EUR :</strong> ~39 000 €/an</p>
+                    <p style="margin-top: 10px; color: #666;"><em>Inclut Canvas, orchestration, observabilité</em></p>
+                </div>
+                <div class="card">
+                    <h3>💡 Point de Comparaison</h3>
+                    <p>Dataiku : significativement plus cher</p>
+                    <p style="margin-top: 10px;">Talend Cloud : augmentation refusée par groupe</p>
+                    <p style="margin-top: 10px; color: #2e7d32;"><strong>dbt Platform = compétitif</strong></p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>🎯 ROI Attendu</h4>
+                <p style="font-size: 1.1em; margin: 15px 0;"><strong>Mois 1-3 :</strong> Migration des premiers jobs, formation équipes, quick wins sur compute Snowflake</p>
+                <p style="font-size: 1.1em; margin: 15px 0;"><strong>Mois 4-6 :</strong> Migration complète des 77 jobs, adoption Canvas par analystes</p>
+                <p style="font-size: 1.1em; margin: 15px 0;"><strong>Mois 6-12 :</strong> ROI positif via économies Talend + compute Snowflake</p>
+            </div>
+        </section>
+
+        <!-- SECTION 8: CASE STUDIES -->
+        <section id="cases">
+            <h2 class="section-title">📚 Références Secteur Financier</h2>
+
+            <h3 class="subsection-title">Référence Interne Groupe</h3>
+            <div class="case-study" style="border-left-color: #fd6603;">
+                <h4 style="color: #fd6603;">🏦 Agos (Groupe CAPFM)</h4>
+                <p><strong>Contexte :</strong> Première entité du groupe à adopter dbt Cloud</p>
+                <p style="margin-top: 12px;"><strong>Cas d'usage :</strong> Sortie SAS, self-service métiers, transformation data</p>
+                <p style="margin-top: 12px;"><strong>Statut :</strong> Validation sécurité complétée (juillet 2025)</p>
+                <div class="metric-row">
+                    <div class="metric-item">
+                        <div class="label">Contrat Négocié</div>
+                        <div class="value">135$/user</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="label">Validation Sécu</div>
+                        <div class="value">✅ Approuvée</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Référence Interne - Retour Terrain</h3>
+            <div class="case-study" style="border-left-color: #7b2de4;">
+                <h4 style="color: #7b2de4;">🏦 Sofinco France</h4>
+                <p><strong>Contexte :</strong> Utilisation de dbt dans le Data Lab self-service</p>
+                <p style="margin-top: 12px;"><strong>Retour :</strong> "Facile d'utilisation" pour les équipes métiers ayant des compétences SQL</p>
+                <p style="margin-top: 12px;"><strong>Usage :</strong> Data preparation et transformation self-service</p>
+            </div>
+
+            <h3 class="subsection-title">Références Externes - Secteur Financier</h3>
+            <div class="case-study">
+                <h4>TF1 - Média/Entertainment</h4>
+                <p><strong>Contexte :</strong> Modernisation de la stack data</p>
+                <p style="margin-top: 12px;"><strong>Résultats documentés :</strong></p>
+                <div class="metric-row">
+                    <div class="metric-item">
+                        <div class="label">Productivité</div>
+                        <div class="value">+25%</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="label">Incidents Qualité</div>
+                        <div class="value">-99%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="case-study" style="margin-bottom: 0;">
+                    <h4>Migration ETL Legacy</h4>
+                    <p><strong>Client :</strong> Grande entreprise (non nommée)</p>
+                    <p style="margin-top: 12px;"><strong>Volume :</strong> 400 flux Informatica</p>
+                    <p><strong>Durée :</strong> 3 mois</p>
+                    <p><strong>Partenaire :</strong> Infinite Lambda</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>📖 Plus de Case Studies</h4>
+                <p>Explorez d'autres témoignages clients sur <a href="https://www.getdbt.com/case-studies" target="_blank" style="color: #fd6603; font-weight: 600;">getdbt.com/case-studies</a></p>
+            </div>
+        </section>
+
+        <!-- SECTION 9: NEXT STEPS -->
+        <section id="roadmap">
+            <h2 class="section-title">🗺️ Prochaines Étapes</h2>
+
+            <div class="next-steps">
+                <h3>📅 Actions Immédiates</h3>
+                <ul>
+                    <li><strong>29 Janvier 2026, 9h30-11h :</strong> Démo technique dbt Platform (dbt Core vs Fusion vs Platform, Canvas, orchestration, observabilité, FinOps)</li>
+                    <li><strong>Objectif :</strong> Clarifier les différences Core/Fusion/Platform et démontrer les fonctionnalités Canvas</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Timeline Proposée</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Janvier-Février 2026</h4>
+                        <p><strong>Phase 1 :</strong> Démo + POC technique</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Démo complète dbt Platform (29/01)</li>
+                            <li>Installation dbt Fusion (gratuit) pour tests</li>
+                            <li>Évaluation technique avec équipes</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Mars-Avril 2026</h4>
+                        <p><strong>Phase 2 :</strong> Validation & Décision</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Récupération dossier sécurité Agos</li>
+                            <li>Validation sécurité Corporate (si delta)</li>
+                            <li>Décision Core/Fusion vs Platform</li>
+                            <li>Sélection partenaire migration Talend</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Mai-Août 2026</h4>
+                        <p><strong>Phase 3 :</strong> Migration & Déploiement</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Migration des 77 jobs Talend (~6-8 semaines avec partenaire)</li>
+                            <li>Formation équipes</li>
+                            <li>Déploiement Canvas pour self-service</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Q4 2026+</h4>
+                        <p><strong>Phase 4 :</strong> Optimisation & Extension</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Optimisation FinOps (orchestration state aware)</li>
+                            <li>Extension aux autres entités CAPFM</li>
+                            <li>Intégration Semantic Layer</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Contacts & Ressources</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🤝 Équipe dbt Labs</h3>
+                    <p><strong>Commercial :</strong> Nicolas</p>
+                    <p><strong>Solution Architect :</strong> Charlotte</p>
+                    <p style="margin-top: 10px;"><em>Coordination avec Diano (contact groupe existant)</em></p>
+                </div>
+                <div class="card">
+                    <h3>📚 Documentation</h3>
+                    <p><strong>dbt Fusion :</strong> Packages à télécharger + Extension VS Code</p>
+                    <p><strong>dbt Platform :</strong> <a href="https://www.getdbt.com" target="_blank" style="color: #fd6603;">getdbt.com</a></p>
+                    <p><strong>Case Studies :</strong> <a href="https://www.getdbt.com/case-studies" target="_blank" style="color: #fd6603;">getdbt.com/case-studies</a></p>
+                </div>
+                <div class="card">
+                    <h3>🔧 Partenaires Migration</h3>
+                    <p><strong>Infinite Lambda</strong> - ETL Legacy → dbt</p>
+                    <p><strong>Act'n Vision</strong> - Expertise Talend</p>
+                    <p style="margin-top: 10px; color: #666;"><em>Mise en relation possible par dbt Labs</em></p>
+                </div>
+            </div>
+
+            <div class="issue-box success">
+                <strong>✅ Livrables pour la Démo du 29 Janvier</strong><br><br>
+                1. Comparatif détaillé dbt Core vs Fusion vs Platform<br>
+                2. Démonstration Canvas (low-code/no-code)<br>
+                3. Démonstration orchestration intelligente (state aware)<br>
+                4. Présentation FinOps et optimisation Snowflake<br>
+                5. Q&A technique avec les équipes
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(event, sectionId) {
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to clicked nav link
+            if (event && event.target) {
+                event.target.closest('.nav-link').classList.add('active');
+            }
+            
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Scroll to top of main content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize first section as active
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection(null, 'executive');
+            document.querySelector('.nav-link').classList.add('active');
+        });
+    </script>
+</body>
+</html>
